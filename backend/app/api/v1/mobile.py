@@ -3,7 +3,7 @@ import uuid
 from datetime import datetime, timezone, timedelta, date
 from typing import Optional, List
 from fastapi import APIRouter, Depends, Query, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 
@@ -12,6 +12,7 @@ from app.core.auth import get_current_user
 from app.models.user import User
 from app.models.subject import Subject
 from app.models.daily_activity import DailyActivity, DailySubjectActivity
+from app.models.mobile_focus_sync import MobileFocusSync
 
 router = APIRouter(prefix="/mobile", tags=["移动端同步"])
 
@@ -20,7 +21,8 @@ router = APIRouter(prefix="/mobile", tags=["移动端同步"])
 
 class FocusSyncRequest(BaseModel):
     """专注时间同步请求"""
-    focus_seconds: int                      # 本次专注秒数（增量）
+    record_id: Optional[str] = Field(None, max_length=64)  # 客户端 UUID；提供后可安全重试
+    focus_seconds: int = Field(..., le=86400)              # 本次专注秒数（增量）
     date: Optional[str] = None              # 日期 YYYY-MM-DD，默认当天
     subject_id: Optional[str] = None        # 可选：关联学科
 
@@ -28,7 +30,7 @@ class FocusSyncRequest(BaseModel):
 class SyncResultRequest(BaseModel):
     """批量同步请求"""
     date: Optional[str] = None              # 日期 YYYY-MM-DD，默认当天
-    records: List[FocusSyncRequest]          # 多条记录
+    records: List[FocusSyncRequest] = Field(..., max_length=500)  # 多条记录
 
 
 class FocusInfo(BaseModel):
@@ -106,6 +108,8 @@ def sync_focus(
     """移动端上报专注时间（增量，自动入库）"""
     if data.focus_seconds <= 0:
         return {"code": 200, "message": "ok"}
+    if data.focus_seconds > 86400:
+        raise HTTPException(status_code=400, detail="单次计时不能超过 24 小时")
 
     today = date.today()
     if data.date:
@@ -114,49 +118,21 @@ def sync_focus(
         except ValueError:
             raise HTTPException(status_code=400, detail="日期格式错误，应为 YYYY-MM-DD")
 
-    # 1. 写入每日总专注
-    activity = db.query(DailyActivity).filter(
-        DailyActivity.user_id == current_user.id,
-        DailyActivity.date == today,
-    ).first()
-
-    if activity:
-        activity.focus_seconds += data.focus_seconds
-    else:
-        activity = DailyActivity(
-            id=str(uuid.uuid4()),
-            user_id=current_user.id,
-            date=today,
-            minutes_watched=0,
-            focus_seconds=data.focus_seconds,
-            courses_played=0,
-        )
-        db.add(activity)
-
-    # 2. 如果指定了学科，也写入学科专注
-    if data.subject_id:
-        sub_activity = db.query(DailySubjectActivity).filter(
-            DailySubjectActivity.user_id == current_user.id,
-            DailySubjectActivity.subject_id == data.subject_id,
-            DailySubjectActivity.date == today,
-        ).first()
-
-        # 按分钟计（取整）
-        extra_minutes = max(1, data.focus_seconds // 60)
-        if sub_activity:
-            sub_activity.minutes_watched += extra_minutes
-        else:
-            sub_activity = DailySubjectActivity(
-                id=str(uuid.uuid4()),
-                user_id=current_user.id,
-                subject_id=data.subject_id,
-                date=today,
-                minutes_watched=extra_minutes,
-            )
-            db.add(sub_activity)
+    accepted = _save_focus(
+        db=db,
+        user_id=current_user.id,
+        target_date=today,
+        focus_seconds=data.focus_seconds,
+        subject_id=data.subject_id,
+        record_id=data.record_id,
+    )
 
     db.commit()
-    return {"code": 200, "message": "专注时间已同步"}
+    return {
+        "code": 200,
+        "message": "专注时间已同步" if accepted else "记录已同步，无需重复提交",
+        "data": {"accepted": accepted, "record_id": data.record_id},
+    }
 
 
 @router.post("/sync/batch")
@@ -177,9 +153,13 @@ def sync_focus_batch(
             raise HTTPException(status_code=400, detail="日期格式错误，应为 YYYY-MM-DD")
 
     total_synced = 0
+    accepted_ids = []
+    duplicate_ids = []
 
     for record in data.records:
         if record.focus_seconds <= 0:
+            continue
+        if record.focus_seconds > 86400:
             continue
         rec_date = today
         if record.date:
@@ -188,17 +168,30 @@ def sync_focus_batch(
             except ValueError:
                 continue
 
-        _save_focus(
+        accepted = _save_focus(
             db=db,
             user_id=current_user.id,
             target_date=rec_date,
             focus_seconds=record.focus_seconds,
             subject_id=record.subject_id,
+            record_id=record.record_id,
         )
-        total_synced += record.focus_seconds
+        if accepted:
+            total_synced += record.focus_seconds
+            if record.record_id:
+                accepted_ids.append(record.record_id)
+        elif record.record_id:
+            duplicate_ids.append(record.record_id)
 
     db.commit()
-    return {"code": 200, "message": f"已同步 {total_synced} 秒专注时间"}
+    return {
+        "code": 200,
+        "message": f"已同步 {total_synced} 秒专注时间",
+        "data": {
+            "accepted_record_ids": accepted_ids,
+            "duplicate_record_ids": duplicate_ids,
+        },
+    }
 
 
 @router.get("/stats")
@@ -310,8 +303,22 @@ def _save_focus(
     target_date: date,
     focus_seconds: int,
     subject_id: Optional[str] = None,
-):
+    record_id: Optional[str] = None,
+) -> bool:
     """保存单条专注记录"""
+    if record_id:
+        existing = db.query(MobileFocusSync).filter(
+            MobileFocusSync.user_id == user_id,
+            MobileFocusSync.client_record_id == record_id,
+        ).first()
+        if existing:
+            return False
+
+    if subject_id:
+        subject_exists = db.query(Subject.id).filter(Subject.id == subject_id).first()
+        if not subject_exists:
+            raise HTTPException(status_code=404, detail="科目不存在")
+
     activity = db.query(DailyActivity).filter(
         DailyActivity.user_id == user_id,
         DailyActivity.date == target_date,
@@ -349,3 +356,15 @@ def _save_focus(
                 minutes_watched=extra_minutes,
             )
             db.add(sub_activity)
+
+    if record_id:
+        db.add(MobileFocusSync(
+            id=str(uuid.uuid4()),
+            user_id=user_id,
+            client_record_id=record_id,
+            subject_id=subject_id,
+            focus_seconds=focus_seconds,
+            study_date=target_date.isoformat(),
+        ))
+
+    return True
