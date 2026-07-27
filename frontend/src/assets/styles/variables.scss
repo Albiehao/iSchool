@@ -1,0 +1,160 @@
+// ─────────────────────────────────────────────────────────────
+// 学舟 — Claude 设计系统变量
+// Warm parchment canvas, terracotta accent, editorial typography
+// ─────────────────────────────────────────────────────────────
+
+// ─── Surface ──────────────────────────────────────────────
+$bg-color:      #f5f4ed;     // Parchment — 暖色画布基底
+$bg-elevated:   #faf9f5;     // Ivory — 卡片/浮层底色
+$bg-muted:      #f0eee6;     // Warm Sand — 按钮/交互背景
+$bg-card:       rgba(250, 249, 245, 0.72);
+$bg-white:      #ffffff;
+
+// ─── Primary / Accent — 赭石（Terracotta）────────────────
+$primary-color:   #c96442;
+$primary-light:   #d97757;
+$primary-dark:    #b55a3a;
+$primary-soft:    rgba(201, 100, 66, 0.08);
+$primary-ghost:   rgba(201, 100, 66, 0.04);
+$primary-subtle:  rgba(201, 100, 66, 0.03);
+
+$accent-color:    #c96442;
+
+// ─── Gradients ───────────────────────────────────────────
+$brand-gradient:      linear-gradient(135deg, #c96442 0%, #d97757 100%);
+$cover-gradient:      linear-gradient(135deg, #141413 0%, #30302e 100%);
+
+// ─── Semantic ────────────────────────────────────────────
+$success-color: #17a34a;
+$warning-color: #eab308;
+$danger-color:  #b53333;     // Error Crimson — 暖调深红
+$info-color:    #87867f;     // Stone Gray
+
+// ─── 文本色阶（全部暖调）─── Anthropic Near Black ↓ ────
+$text-primary:     #141413;  // Near Black — 最暖的"黑色"
+$text-regular:     #3d3d3a;  // Dark Warm
+$text-secondary:   #5e5d59;  // Olive Gray
+$text-placeholder: #87867f;  // Stone Gray
+$text-meta:        #b0aea5;  // Warm Silver — 深色背景上的文本
+
+// ─── 边框（奶油色）───────────────────────────────────────
+$border-color:  #f0eee6;     // Border Cream
+$border-light:  #e8e6dc;     // Border Warm
+$border-glass:  rgba(255, 255, 255, 0.5);
+$border-glass-strong: rgba(255, 255, 255, 0.7);
+
+// ─── 环状阴影系统（Claude 标志性设计）────────────────────
+$shadow-xs:      0 0 0 1px rgba(0, 0, 0, 0.02), 0 1px 2px rgba(0, 0, 0, 0.03);
+$shadow-sm:      0 0 0 1px rgba(0, 0, 0, 0.03), 0 1px 3px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.02);
+$shadow-md:      0 0 0 1px rgba(0, 0, 0, 0.03), 0 2px 8px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.03);
+$shadow-lg:      0 0 0 1px rgba(0, 0, 0, 0.03), 0 4px 16px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.03);
+$shadow-xl:      0 0 0 1px rgba(0, 0, 0, 0.03), 0 8px 32px rgba(0, 0, 0, 0.06), 0 16px 48px rgba(0, 0, 0, 0.04);
+$shadow-float:   0 0 0 1px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02), 0 8px 24px rgba(0, 0, 0, 0.06);
+$shadow-primary: 0 0 0 1px #c96442, 0 2px 8px rgba(201, 100, 66, 0.15), 0 4px 16px rgba(201, 100, 66, 0.08);
+$shadow-glass:   0 0 0 1px rgba(255, 255, 255, 0.5), 0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 32px rgba(0, 0, 0, 0.06);
+
+// ─── 环状阴影（Claude 标志性——用 ring 模拟边框深度）─────
+$ring-cream:    0 0 0 1px #f0eee6;
+$ring-warm:     0 0 0 1px #d1cfc5;
+$ring-accent:   0 0 0 1px #c96442;
+
+// ─── 字体系统 ─────────────────────────────────────────────
+// Claude 使用 Custom Anthropic Serif/Sans/Mono
+// 这里用 Georgia（衬线展示）/ 系统字体（UI正文）/ JetBrains Mono（代码）
+$font-display: 'Georgia', 'Times New Roman', serif;
+$font-family:  -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+$font-mono:    ui-monospace, 'SF Mono', 'JetBrains Mono', 'IBM Plex Mono', Consolas, monospace;
+
+// ─── 字号 ─────────────────────────────────────────────────
+// Claude 缩放比例：64→52→36→32→25→20→16→14→12→10
+$font-size-hero:  40px;      // Hero 展示
+$font-size-xxl:   26px;      // Section Heading
+$font-size-xl:    20px;      // Sub-heading
+$font-size-lg:    16px;      // Body Standard / Featured
+$font-size-base:  14px;      // Body / UI text
+$font-size-sm:    13px;      // Caption / Small
+$font-size-xs:    12px;      // Label / Overline
+$font-size-micro: 10px;      // Micro
+
+// ─── 字重 ─────────────────────────────────────────────────
+$font-weight-normal: 400;
+$font-weight-medium: 500;     // Claude serif weights
+$font-weight-bold:   600;
+$font-weight-heavy:  700;
+
+// ─── 间距（8px 基准单元）──────────────────────────────────
+$spacing-xs:  4px;
+$spacing-sm:  8px;
+$spacing-md:  12px;
+$spacing-lg:  16px;
+$spacing-xl:  20px;
+$spacing-xxl: 28px;
+$spacing-xxxl: 36px;
+
+// ─── 圆角（全部柔和）─── Claude 转角系统 ────────────────
+$border-radius-sm:   6px;     // 微圆（小按钮）
+$border-radius-base: 10px;    // 舒适圆角（标准按钮/卡片）
+$border-radius-lg:   14px;    // 大圆角（主按钮/输入框）
+$border-radius-xl:   20px;    // 超大圆角（特色容器）
+$border-radius-pill: 999px;   // 药丸形
+
+// ─── 断点 ─────────────────────────────────────────────────
+$breakpoint-sm:  576px;
+$breakpoint-md:  768px;
+$breakpoint-lg:  992px;
+$breakpoint-xl:  1280px;
+
+@mixin respond-to($breakpoint) {
+  @media (min-width: $breakpoint) { @content; }
+}
+
+// ─── 动效 ─────────────────────────────────────────────────
+$ease-spring:    cubic-bezier(0.28, 0, 0.22, 1);
+$ease-smooth:    cubic-bezier(0.2, 0, 0, 1);
+$ease-out:       cubic-bezier(0.0, 0.0, 0.2, 1);
+$ease-in-out:    cubic-bezier(0.4, 0.0, 0.2, 1);
+$duration-fast:  0.15s;
+$duration-base:  0.22s;
+$duration-slow:  0.35s;
+
+// ─── 玻璃质感 Mixins ─────────────────────────────────────
+@mixin glass($opacity: 0.72, $blur: 16px) {
+  background: rgba(250, 249, 245, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid $border-glass;
+  border-bottom-color: rgba(0, 0, 0, 0.04);
+}
+
+@mixin glass-strong($opacity: 0.82, $blur: 20px) {
+  background: rgba(250, 249, 245, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid $border-glass-strong;
+  border-bottom-color: rgba(0, 0, 0, 0.03);
+}
+
+@mixin glass-dark($opacity: 0.6, $blur: 16px) {
+  background: rgba(20, 20, 19, $opacity);
+  backdrop-filter: blur($blur);
+  -webkit-backdrop-filter: blur($blur);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+// ─── 交互 Mixins ─────────────────────────────────────────
+@mixin hover-lift {
+  transition: transform $duration-base $ease-spring, box-shadow $duration-base $ease-spring;
+  &:hover { transform: translateY(-2px); box-shadow: $shadow-float; }
+}
+
+@mixin tap-highlight {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+// ─── 环状阴影 Mixin ── Claude 标志性深度效果 ────────────
+@mixin ring($color: #f0eee6) {
+  box-shadow: 0 0 0 1px $color;
+  transition: box-shadow $duration-base $ease-spring;
+  &:hover { box-shadow: 0 0 0 1px #d1cfc5; }
+}

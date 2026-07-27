@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+  <title id="title">iSchool 系统架构</title>
+  <desc id="desc">浏览器经由 Nginx 访问 Vue 前端和 FastAPI，后端连接 PostgreSQL、媒体工具与存储。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f9f7f1"/>
+      <stop offset="1" stop-color="#f2eee4"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#252a24" flood-opacity=".10"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#8b8e86"/>
+    </marker>
+    <style>
+      .title{font:700 30px system-ui,sans-serif;fill:#252a24}
+      .sub{font:400 15px system-ui,sans-serif;fill:#777b73}
+      .name{font:700 19px system-ui,sans-serif;fill:#252a24}
+      .meta{font:400 13px system-ui,sans-serif;fill:#72766e}
+      .line{stroke:#8b8e86;stroke-width:2;fill:none;marker-end:url(#arrow)}
+      .box{stroke:#e2ded4;stroke-width:1.5;filter:url(#shadow)}
+    </style>
+  </defs>
+  <rect width="1200" height="620" rx="28" fill="url(#bg)"/>
+  <text x="60" y="64" class="title">iSchool · Self-hosted learning platform</text>
+  <text x="60" y="92" class="sub">课程、任务、学习数据与个人媒体库统一运行在自己的设备上</text>
+
+  <rect x="70" y="235" width="190" height="112" rx="20" fill="#fff" class="box"/>
+  <circle cx="115" cy="277" r="20" fill="#fff0e8"/>
+  <path d="M105 271h20v14h-20zM111 289h8" fill="none" stroke="#c4623c" stroke-width="2" stroke-linecap="round"/>
+  <text x="145" y="278" class="name">浏览器 / 移动端</text>
+  <text x="105" y="318" class="meta">学习、管理与 Agent 接入</text>
+
+  <rect x="365" y="165" width="220" height="112" rx="20" fill="#fff8f3" class="box"/>
+  <text x="405" y="210" class="name">Vue 3 Web</text>
+  <text x="405" y="238" class="meta">Vite · TypeScript · Nginx</text>
+
+  <rect x="365" y="335" width="220" height="112" rx="20" fill="#eef5ef" class="box"/>
+  <text x="405" y="380" class="name">FastAPI</text>
+  <text x="405" y="408" class="meta">API · Auth · Learning services</text>
+
+  <rect x="710" y="125" width="210" height="100" rx="20" fill="#fff" class="box"/>
+  <text x="750" y="167" class="name">PostgreSQL</text>
+  <text x="750" y="194" class="meta">用户、课程、任务与进度</text>
+
+  <rect x="710" y="260" width="210" height="100" rx="20" fill="#fff" class="box"/>
+  <text x="750" y="302" class="name">媒体服务</text>
+  <text x="750" y="329" class="meta">FFmpeg · HLS · 缩略图</text>
+
+  <rect x="710" y="395" width="210" height="100" rx="20" fill="#fff" class="box"/>
+  <text x="750" y="437" class="name">存储适配</text>
+  <text x="750" y="464" class="meta">rclone · WebDAV · 本地目录</text>
+
+  <rect x="990" y="395" width="150" height="100" rx="20" fill="#f4f0ff" class="box"/>
+  <text x="1028" y="437" class="name">AList</text>
+  <text x="1018" y="464" class="meta">NAS / 云盘</text>
+
+  <path d="M260 291H365" class="line"/>
+  <path d="M260 310C310 310 315 391 365 391" class="line"/>
+  <path d="M475 277V335" class="line"/>
+  <path d="M585 376C645 376 650 175 710 175" class="line"/>
+  <path d="M585 391H655C680 391 680 310 710 310" class="line"/>
+  <path d="M585 408C645 408 650 445 710 445" class="line"/>
+  <path d="M920 445H990" class="line"/>
+
+  <rect x="70" y="535" width="1070" height="1" fill="#ddd8cc"/>
+  <text x="70" y="574" class="meta">Docker Compose · 所有运行数据保存在 data/ · 密钥保存在 .env · 源码不包含用户数据</text>
+</svg>

@@ -1,0 +1,418 @@
+@use 'variables' as *;
+
+// ─────────────────────────────────────────────────────────────
+// 学舟 — Claude 设计系统全局样式
+// Warm parchment canvas, ring shadows, editorial warmth
+// ─────────────────────────────────────────────────────────────
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow-x: hidden;
+  font-family: $font-family;
+  font-size: $font-size-base;
+  line-height: 1.6;
+  color: $text-primary;
+  background:
+    radial-gradient(880px 380px at 12% -8%, rgba(201, 100, 66, 0.07), transparent 58%),
+    linear-gradient(180deg, #f8f7f2 0%, #f4f1e9 100%);
+  background-color: $bg-color;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+  color-scheme: light;
+}
+
+#app { width: 100%; height: 100%; }
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+// ─── 滚动条（Claude 奶油色基调）──────────────────────────
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.08);
+  border-radius: $border-radius-pill;
+  border: 1px solid transparent;
+  background-clip: content-box;
+  &:hover { background-color: rgba(0, 0, 0, 0.15); }
+}
+::-webkit-scrollbar-track { background-color: transparent; }
+* { scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, 0.08) transparent; }
+
+// ─── 选中色（赭石暖调）────────────────────────────────────
+::selection { background: rgba(201, 100, 66, 0.14); color: $primary-dark; }
+
+// ─── 链接 ─────────────────────────────────────────────────
+a { color: $primary-color; text-decoration: none; transition: color $duration-base $ease-spring;
+  &:hover { color: $primary-light; }
+}
+
+// ─── Element Plus 卡片覆写 ──────────────────────────────
+.el-card {
+  background: $bg-elevated; border-radius: $border-radius-lg !important;
+  border: 1px solid $border-color; box-shadow: none;
+  transition: box-shadow $duration-base $ease-spring, transform $duration-base $ease-spring;
+  &:hover { box-shadow: $ring-warm; }
+}
+
+// ─── 按钮系统 ── Claude 风格 ─────────────────────────────
+.el-button {
+  font-weight: $font-weight-medium;
+  min-height: 34px;
+  padding-inline: 14px;
+  border-radius: $border-radius-base;
+  transition: all $duration-base $ease-spring;
+  letter-spacing: 0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 1px 0 rgba(255,255,255,.72) inset, $shadow-xs;
+  &:hover { transform: translateY(-1px); }
+  &:active { transform: translateY(0); }
+}
+
+.el-button--primary {
+  background: linear-gradient(135deg, rgba(201,100,66,.96), rgba(217,119,87,.94));
+  border-color: rgba(181,90,58,.5); color: #fff;
+  border-radius: $border-radius-base;
+  box-shadow: 0 1px 0 rgba(255,255,255,.22) inset, 0 5px 14px rgba(201,100,66,.16);
+  &:hover, &:focus { background: linear-gradient(135deg, $primary-light, $primary-color); border-color: $primary-color; box-shadow: 0 1px 0 rgba(255,255,255,.24) inset, 0 7px 18px rgba(201,100,66,.2); }
+  &:active { background: $primary-dark; border-color: $primary-dark; transform: translateY(1px); }
+  &.is-disabled { background: rgba(201, 100, 66, 0.4); border-color: transparent; box-shadow: none; }
+}
+
+.el-button--default {
+  background: rgba(255,255,255,.58); border-color: rgba(255,255,255,.72); color: $text-regular;
+  box-shadow: 0 1px 0 rgba(255,255,255,.85) inset, 0 0 0 1px rgba(61,61,58,.06), 0 4px 12px rgba(20,20,19,.035);
+  &:hover { border-color: rgba(201,100,66,.2); color: $primary-color; background: rgba(255,255,255,.78); box-shadow: 0 1px 0 #fff inset, 0 0 0 1px rgba(201,100,66,.12), 0 6px 16px rgba(20,20,19,.05); }
+  &:active { border-color: $primary-dark; color: $primary-dark; transform: translateY(1px); }
+}
+
+.el-button--danger {
+  --el-button-bg-color: #fff; --el-button-border-color: $danger-color; --el-button-text-color: $danger-color;
+  box-shadow: 0 0 0 1px $danger-color;
+  &:hover { --el-button-hover-bg-color: rgba(181, 51, 51, 0.06); --el-button-hover-border-color: $danger-color; --el-button-hover-text-color: $danger-color; }
+}
+
+.el-button--text {
+  box-shadow: none !important;
+}
+
+.el-button--small { border-radius: 6px; letter-spacing: 0.01em; }
+.el-button--large { border-radius: 12px; }
+
+// ─── 输入框 ── Claude 风格 ───────────────────────────────
+.el-input__wrapper {
+  background: rgba(255,255,255,.62) !important; border-radius: $border-radius-base !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 0 0 1px rgba(61,61,58,.09) !important;
+  backdrop-filter: blur(14px);
+  transition: box-shadow $duration-fast $ease-in-out;
+  &:hover { box-shadow: 0 0 0 1px #d1cfc5 inset !important; }
+  &.is-focus { box-shadow: 0 0 0 2px $primary-color inset !important; }
+}
+
+.el-input__inner {
+  &::placeholder { color: $text-placeholder; }
+  height: 36px;
+}
+
+// ─── 标签 ─────────────────────────────────────────────────
+.el-tag { border-radius: $border-radius-pill; font-weight: $font-weight-medium; border: 1px solid transparent; }
+
+// ─── 对话框 ───────────────────────────────────────────────
+.el-dialog {
+  border-radius: $border-radius-xl !important; overflow: hidden;
+  background: rgba(250,249,245,.92); box-shadow: $shadow-xl;
+  backdrop-filter: blur(24px);
+  border: 1px solid $border-glass-strong;
+  .el-dialog__header { padding: 20px 24px 0; font-family: $font-display; font-size: 20px; font-weight: $font-weight-medium; color: $text-primary; letter-spacing: -0.01em; }
+  .el-dialog__body { padding: 16px 24px; }
+  .el-dialog__footer { padding: 0 24px 18px; }
+}
+
+// ─── 消息提示 ─────────────────────────────────────────────
+.el-message { border-radius: $border-radius-base !important; box-shadow: $shadow-md !important; border: 1px solid $border-color !important; backdrop-filter: blur(16px); }
+
+// ─── 分页 ─────────────────────────────────────────────────
+.el-pagination {
+  button, .el-pager li { border-radius: $border-radius-sm !important; min-width: 28px; height: 28px; line-height: 28px; font-size: 12px; }
+  .el-pager li.is-active { background: $primary-color !important; border-color: $primary-color !important; box-shadow: 0 0 0 1px $primary-color; }
+}
+
+// ─── 进度条 ───────────────────────────────────────────────
+.el-progress .el-progress-bar__outer { background: rgba(0, 0, 0, 0.06); border-radius: $border-radius-pill !important; }
+.el-progress .el-progress-bar__inner { border-radius: $border-radius-pill !important; transition: width $duration-slow $ease-smooth; }
+
+// ─── 头像 ─────────────────────────────────────────────────
+.el-avatar { --el-avatar-bg-color: rgba(201, 100, 66, 0.1); --el-avatar-text-color: $primary-color; }
+
+// ─── 选择框下拉菜单 ─────────────────────────────────────
+.el-select-dropdown { border-radius: $border-radius-base; border: 1px solid $border-color; box-shadow: $shadow-md; }
+
+// ─── 表格 ─────────────────────────────────────────────────
+.el-table {
+  th.el-table__cell { background-color: rgba(0, 0, 0, 0.02) !important; color: $text-secondary; font-weight: $font-weight-bold; font-size: 12px; letter-spacing: 0.03em; }
+  .el-table__cell { border-bottom-color: $border-color !important; }
+}
+
+// ─── 下拉菜单 ─────────────────────────────────────────────
+.el-dropdown-menu { border-radius: $border-radius-base; border: 1px solid $border-color;
+  box-shadow: $shadow-md; padding: 4px; }
+.el-dropdown-menu__item { border-radius: 4px; font-size: 13px; padding: 6px 12px; }
+
+// ─── 选项标签 ─────────────────────────────────────────────
+.el-tabs__item { font-size: $font-size-base; font-weight: $font-weight-medium;
+  &.is-active { color: $primary-color; }
+}
+.el-tabs__active-bar { background-color: $primary-color; }
+
+// ─── 工具提示 ─────────────────────────────────────────────
+.el-popper { border-radius: $border-radius-sm !important; border: 1px solid $border-color !important; }
+
+// ─── 弹窗确认 ─────────────────────────────────────────────
+.el-popconfirm { .el-popconfirm__main { font-size: 13px; color: $text-primary; } }
+
+// ─── 输入框前缀/后缀 ────────────────────────────────────────
+.el-input__prefix,
+.el-input__suffix {
+  color: $text-secondary;
+}
+
+// ─── 表单标签 ────────────────────────────────────────────────
+.el-form-item__label {
+  font-size: 13px;
+  color: $text-regular;
+  font-weight: $font-weight-medium;
+  letter-spacing: 0.01em;
+}
+
+// ─── 步骤条 ─────────────────────────────────────────────────
+.el-steps {
+  .el-step__head.is-finish { color: $success-color; border-color: $success-color; }
+  .el-step__title.is-finish { color: $success-color; }
+}
+
+// ─── 开关 ───────────────────────────────────────────────────
+.el-switch { --el-switch-on-color: $primary-color; }
+.el-switch.is-checked .el-switch__core { border-color: $primary-color; }
+
+// ─── 加载中遮罩 ─────────────────────────────────────────────
+.el-loading-mask {
+  background: rgba($bg-color, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.el-loading-spinner {
+  .circular { width: 36px; height: 36px; }
+  .path { stroke: $primary-color; stroke-width: 3; }
+}
+
+// ─── 通知 ───────────────────────────────────────────────────
+.el-notification {
+  border-radius: $border-radius-base !important;
+  border: 1px solid $border-color !important;
+  box-shadow: $shadow-md !important;
+}
+
+// ─── 弹出框 ─────────────────────────────────────────────────
+.el-popover {
+  border-radius: $border-radius-base !important;
+  border: 1px solid $border-color !important;
+  box-shadow: $shadow-md !important;
+}
+
+// ─── 空状态 ─────────────────────────────────────────────────
+.el-empty { padding: 48px 0; }
+
+// ─── 分割线 ─────────────────────────────────────────────────
+.el-divider { margin: 24px 0; border-color: $border-color; }
+
+// ─── 标签页 hover 状态 ─────────────────────────────────────
+.el-tabs__item:hover { color: $primary-color; }
+
+// ─── 布局工具类 ─────────────────────────────────────────
+
+.page-container { max-width: 1400px; margin: 0 auto; padding: $spacing-xxl $spacing-xl; }
+
+.page-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+
+.page-title {
+  margin: 0;
+  font-family: $font-display;
+  font-size: $font-size-xxl;
+  font-weight: $font-weight-medium;  // Claude serif 只用 500 weight
+  color: $text-primary;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.section-title {
+  margin: 0 0 16px 0;
+  font-family: $font-display;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+  color: $text-primary;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.admin-card {
+  @include glass(0.68, 16px); border-radius: $border-radius-lg; padding: 20px 24px; margin-bottom: 20px;
+  box-shadow: $ring-cream;
+  transition: box-shadow $duration-base $ease-spring;
+  &:hover { box-shadow: $ring-warm; }
+  h2, h3 {
+    margin: 0 0 4px;
+    font-family: $font-display;
+    font-size: 18px;
+    font-weight: $font-weight-medium;
+    color: $text-primary;
+    letter-spacing: -0.01em;
+  }
+  .desc { color: $text-secondary; font-size: $font-size-sm; margin: 0 0 16px; line-height: 1.6; }
+}
+
+// ─── 跨页面视觉归一层 ────────────────────────────────────
+// 历史页面仍保留业务布局；在这里统一其表面、边框、深度和交互。
+.main-content :where(
+  .panel,
+  .metric-card,
+  .health-card,
+  .stat-card,
+  .chart-card,
+  .action-card,
+  .recent-card,
+  .recent-learning-section,
+  .filter-bar,
+  .toolbar-card,
+  .form-card,
+  .settings-card,
+  .profile-card,
+  .content-card
+) {
+  border-color: rgba(255,255,255,.7);
+  background-color: rgba(250,249,245,.68);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 1px 0 rgba(255,255,255,.78) inset,
+    0 0 0 1px rgba(61,61,58,.045),
+    0 8px 26px rgba(20,20,19,.035);
+}
+
+.main-content :where(
+  button:not(.el-button):not([class*='art-']):not([class*='video-']):not([class*='player-'])
+) {
+  font-family: $font-family;
+  border-radius: $border-radius-base;
+  transition:
+    color $duration-fast $ease-spring,
+    background-color $duration-fast $ease-spring,
+    border-color $duration-fast $ease-spring,
+    box-shadow $duration-fast $ease-spring,
+    transform $duration-fast $ease-spring;
+}
+
+.main-content :where(
+  button:not(.el-button):not([class*='art-']):not([class*='video-']):not([class*='player-'])
+):hover {
+  transform: translateY(-1px);
+}
+
+.main-content :where(
+  button:not(.el-button):not([class*='art-']):not([class*='video-']):not([class*='player-'])
+):active {
+  transform: translateY(0);
+}
+
+.el-select__wrapper,
+.el-textarea__inner,
+.el-date-editor.el-input__wrapper {
+  border-radius: $border-radius-base !important;
+  background: rgba(255,255,255,.62) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,.82) inset, 0 0 0 1px rgba(61,61,58,.09) !important;
+  backdrop-filter: blur(14px);
+}
+
+.el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: rgba(240,238,230,.58);
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+}
+
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px 24px; text-align: center;
+  .empty-icon { color: $text-placeholder; margin-bottom: 12px; }
+  .empty-text { font-size: 14px; color: $text-secondary; margin: 0 0 20px; line-height: 1.6; }
+}
+
+.table-container {
+  @include glass(0.65, 12px); border-radius: $border-radius-lg; overflow: hidden; border: 1px solid $border-glass;
+  .el-table { --el-table-bg-color: transparent; --el-table-tr-bg-color: transparent; --el-table-header-bg-color: transparent; --el-table-row-hover-bg-color: $primary-soft; }
+}
+
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+  .toolbar-left, .toolbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+}
+
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: $spacing-xl; }
+
+.text-truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+// 长页面只渲染接近视口的区块，降低首页和管理页首次布局成本。
+.page-container > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+// ─── 动画 ─────────────────────────────────────────────────
+@keyframes fade-in-up { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.fade-in-up { animation: fade-in-up $duration-slow $ease-spring both; }
+
+@keyframes scale-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+
+@keyframes slide-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+// ─── 响应式 ───────────────────────────────────────────────
+@media (max-width: 768px) {
+  .page-container { padding: $spacing-lg $spacing-md; }
+  .page-title { font-size: $font-size-xl; }
+
+  // 移动设备上减少大面积实时模糊，保留半透明质感但降低 GPU 压力。
+  .main-content :where(
+    .panel,
+    .metric-card,
+    .health-card,
+    .stat-card,
+    .chart-card,
+    .action-card,
+    .recent-card,
+    .recent-learning-section,
+    .admin-card
+  ) {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

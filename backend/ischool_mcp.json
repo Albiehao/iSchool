@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ischool": {
+      "command": "python",
+      "args": ["/absolute/path/to/ischool_cli.py", "mcp"],
+      "env": {
+        "ISCHOOL_API_KEY": "<your_api_key>",
+        "ISCHOOL_BASE_URL": "https://your-ischool-host/api/v1/public"
+      }
+    }
+  }
+}
