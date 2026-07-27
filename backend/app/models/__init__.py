@@ -28,5 +28,6 @@ from .sprint_goal import SprintGoal
 from .enrollment import CourseEnrollment
 from .group_enrollment import GroupEnrollment
 from .qr_login_challenge import QrLoginChallenge
+from .mobile_focus_sync import MobileFocusSync
 
-__all__ = ["Course", "CourseGroup", "CourseProgress", "SystemConfig", "CourseNote", "WebDAVSource", "User", "LocalStorage", "EmailVerificationCode", "DailyActivity", "Subject", "CourseCategory", "CourseChapter", "CourseFolder", "CourseGroupCategory", "CourseEnrollment", "GroupEnrollment", "PluginBinding", "SystemLog", "ScanTask", "DailyVocabRecord", "DailyTask", "ApiKey", "DailySchedule", "Textbook", "ReviewStat", "LongTermPlan", "SprintGoal", "QrLoginChallenge"]
+__all__ = ["Course", "CourseGroup", "CourseProgress", "SystemConfig", "CourseNote", "WebDAVSource", "User", "LocalStorage", "EmailVerificationCode", "DailyActivity", "Subject", "CourseCategory", "CourseChapter", "CourseFolder", "CourseGroupCategory", "CourseEnrollment", "GroupEnrollment", "PluginBinding", "SystemLog", "ScanTask", "DailyVocabRecord", "DailyTask", "ApiKey", "DailySchedule", "Textbook", "ReviewStat", "LongTermPlan", "SprintGoal", "QrLoginChallenge", "MobileFocusSync"]

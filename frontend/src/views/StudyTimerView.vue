@@ -108,7 +108,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted } from 'vue'
 import { ElMessage } from 'element-plus'
-import { getStudySubjects, submitStudyMinutes } from '@/api/study'
+import { getStudySubjects, submitFocusSeconds } from '@/api/study'
 import type { Subject } from '@/types'
 
 const subjects = ref<Subject[]>([])
@@ -180,7 +180,6 @@ const displayTime = computed(() => {
 })
 
 const actualMinutes = computed(() => {
-  if (timerMode.value === 'countdown') return targetMinutes.value
   return Math.ceil(elapsed.value / 60)
 })
 
@@ -261,10 +260,11 @@ function onFullscreenChange() { isFullscreen.value = !!document.fullscreenElemen
 
 async function saveRecord() {
   if (!selectedSubject.value) { ElMessage.warning('请先选择学习科目'); return }
-  const minutes = timerMode.value === 'countdown' ? targetMinutes.value : Math.ceil(elapsed.value / 60)
+  const seconds = elapsed.value
+  const minutes = Math.ceil(seconds / 60)
   if (minutes < 1) { ElMessage.info('计时不足 1 分钟'); return }
   try {
-    await submitStudyMinutes(selectedSubject.value, minutes)
+    await submitFocusSeconds(selectedSubject.value, seconds, crypto.randomUUID())
     lastSavedMinutes.value += minutes
     ElMessage.success(`已记录 ${minutes} 分钟学习时长`)
     resetTimer()

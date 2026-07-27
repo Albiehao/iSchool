@@ -1,0 +1,574 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		00F162731A1A9EB12A8C68D1 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 010CD5BBD29CB2CBE9F3A1EE /* Models.swift */; };
+		220BE3396843B6EB7207143A /* iSchoolTimerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1530D4537FC7881698A06FD1 /* iSchoolTimerApp.swift */; };
+		246063BBF789DAFFCD49A09D /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA2DBDB483D85BC3DAA558EB /* KeychainStore.swift */; };
+		2E14BAC564E070418FF4BD63 /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73A51C47E4284E84FD9F1DC1 /* RootView.swift */; };
+		3D65900E248A24868B981018 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61D965204F3960BA82EEF198 /* SessionStore.swift */; };
+		4C81D1BBA99AB02A8259FD56 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3AFFA236EBD748B3C191E90 /* Theme.swift */; };
+		513D71873168FA2EFDD3D5A2 /* StudyActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 589D36048420F847E57F4A90 /* StudyActivityAttributes.swift */; };
+		526DA5105C56DB3E387236CC /* OfflineRecordTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5468AE322761B55392DE4F73 /* OfflineRecordTests.swift */; };
+		633195E479179B527DEFD3C0 /* iSchoolTimerLiveActivity.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 4D10AC9C38B976C89D572D31 /* iSchoolTimerLiveActivity.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		6B7ADD8AD5BC355B8B64FD66 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC85AAC21BCCD5E913245EF5 /* SettingsView.swift */; };
+		72DA81AC969C4FB7E9895AE7 /* TimerStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A14F741B21756AD14992771 /* TimerStore.swift */; };
+		88AB4DFF9EA3895AFDA42B75 /* OfflineStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAAF6C588C10779692CE3A14 /* OfflineStore.swift */; };
+		A41245F2FD1A20F6EFEDC1C2 /* iSchoolTimerLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C04F83FE5EAD8414160F24 /* iSchoolTimerLiveActivity.swift */; };
+		B143664500ECB9D5B56398C6 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 584D36F6B288DA38677867A8 /* LoginView.swift */; };
+		B47F1EFA7F4A58FC6C925994 /* StatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4064812E4D6598FB7FD437F /* StatsView.swift */; };
+		D741E3ED839B36D8E6553FA5 /* StudyActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 589D36048420F847E57F4A90 /* StudyActivityAttributes.swift */; };
+		F3D596E9096C51009B047884 /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40635C53DF59DB3595055E6D /* APIClient.swift */; };
+		F8F4D361E577E8317349D153 /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5BB1FFEAF8B18CF0014EBE8 /* TimerView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		6BC47EAAD91438E5C767FE29 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3E1E252AFFE77994B9D0A089 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 96AEB71291E1093A6BBA3D8B;
+			remoteInfo = iSchoolTimerLiveActivity;
+		};
+		DD10D35EE756C8E6889CB0D1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3E1E252AFFE77994B9D0A089 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 426A35C4CAF901D1C5F558B4;
+			remoteInfo = iSchoolTimer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D78A5EC79FC548B7E418BD80 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				633195E479179B527DEFD3C0 /* iSchoolTimerLiveActivity.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		010CD5BBD29CB2CBE9F3A1EE /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		1280A0D0C356BDA00C7DCBE2 /* iSchoolTimerTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = iSchoolTimerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		12C04F83FE5EAD8414160F24 /* iSchoolTimerLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iSchoolTimerLiveActivity.swift; sourceTree = "<group>"; };
+		1530D4537FC7881698A06FD1 /* iSchoolTimerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iSchoolTimerApp.swift; sourceTree = "<group>"; };
+		365FF1B05AD44F07978F063B /* iSchoolTimer.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = iSchoolTimer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A14F741B21756AD14992771 /* TimerStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerStore.swift; sourceTree = "<group>"; };
+		40635C53DF59DB3595055E6D /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		4D10AC9C38B976C89D572D31 /* iSchoolTimerLiveActivity.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = iSchoolTimerLiveActivity.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		5468AE322761B55392DE4F73 /* OfflineRecordTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineRecordTests.swift; sourceTree = "<group>"; };
+		584D36F6B288DA38677867A8 /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginView.swift; sourceTree = "<group>"; };
+		589D36048420F847E57F4A90 /* StudyActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyActivityAttributes.swift; sourceTree = "<group>"; };
+		61D965204F3960BA82EEF198 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		73A51C47E4284E84FD9F1DC1 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		A3AFFA236EBD748B3C191E90 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		A4064812E4D6598FB7FD437F /* StatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatsView.swift; sourceTree = "<group>"; };
+		B3EA20AF62972871471E7E54 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		D5BB1FFEAF8B18CF0014EBE8 /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
+		DA2DBDB483D85BC3DAA558EB /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		E5FD44A7ED2823D6FDEE7078 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FAAF6C588C10779692CE3A14 /* OfflineStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineStore.swift; sourceTree = "<group>"; };
+		FC85AAC21BCCD5E913245EF5 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		44D89580D15A23A72BD2C902 = {
+			isa = PBXGroup;
+			children = (
+				81DECCB47B6C80DFA315FCA0 /* iSchoolTimer */,
+				6338AACA5D161F042D2FFC46 /* iSchoolTimerLiveActivity */,
+				601BF4A37759108D7AA7F550 /* iSchoolTimerTests */,
+				866C677E039B11F1BE0820BA /* Shared */,
+				D5AFAAA794777E34926DF106 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		601BF4A37759108D7AA7F550 /* iSchoolTimerTests */ = {
+			isa = PBXGroup;
+			children = (
+				5468AE322761B55392DE4F73 /* OfflineRecordTests.swift */,
+			);
+			path = iSchoolTimerTests;
+			sourceTree = "<group>";
+		};
+		6338AACA5D161F042D2FFC46 /* iSchoolTimerLiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				E5FD44A7ED2823D6FDEE7078 /* Info.plist */,
+				12C04F83FE5EAD8414160F24 /* iSchoolTimerLiveActivity.swift */,
+			);
+			path = iSchoolTimerLiveActivity;
+			sourceTree = "<group>";
+		};
+		81DECCB47B6C80DFA315FCA0 /* iSchoolTimer */ = {
+			isa = PBXGroup;
+			children = (
+				40635C53DF59DB3595055E6D /* APIClient.swift */,
+				B3EA20AF62972871471E7E54 /* Info.plist */,
+				1530D4537FC7881698A06FD1 /* iSchoolTimerApp.swift */,
+				DA2DBDB483D85BC3DAA558EB /* KeychainStore.swift */,
+				584D36F6B288DA38677867A8 /* LoginView.swift */,
+				010CD5BBD29CB2CBE9F3A1EE /* Models.swift */,
+				FAAF6C588C10779692CE3A14 /* OfflineStore.swift */,
+				73A51C47E4284E84FD9F1DC1 /* RootView.swift */,
+				61D965204F3960BA82EEF198 /* SessionStore.swift */,
+				FC85AAC21BCCD5E913245EF5 /* SettingsView.swift */,
+				A4064812E4D6598FB7FD437F /* StatsView.swift */,
+				A3AFFA236EBD748B3C191E90 /* Theme.swift */,
+				3A14F741B21756AD14992771 /* TimerStore.swift */,
+				D5BB1FFEAF8B18CF0014EBE8 /* TimerView.swift */,
+			);
+			path = iSchoolTimer;
+			sourceTree = "<group>";
+		};
+		866C677E039B11F1BE0820BA /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				589D36048420F847E57F4A90 /* StudyActivityAttributes.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		D5AFAAA794777E34926DF106 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				365FF1B05AD44F07978F063B /* iSchoolTimer.app */,
+				4D10AC9C38B976C89D572D31 /* iSchoolTimerLiveActivity.appex */,
+				1280A0D0C356BDA00C7DCBE2 /* iSchoolTimerTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		426A35C4CAF901D1C5F558B4 /* iSchoolTimer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DDCACC2DDD350200A98E8C92 /* Build configuration list for PBXNativeTarget "iSchoolTimer" */;
+			buildPhases = (
+				2D2B78D312E74A74A2FFB352 /* Sources */,
+				D78A5EC79FC548B7E418BD80 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E3C9A3CA6EEEFBFE45951623 /* PBXTargetDependency */,
+			);
+			name = iSchoolTimer;
+			packageProductDependencies = (
+			);
+			productName = iSchoolTimer;
+			productReference = 365FF1B05AD44F07978F063B /* iSchoolTimer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		716832428BD40CC1936F716D /* iSchoolTimerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D5C18CA9D8CAA300EB02AAC1 /* Build configuration list for PBXNativeTarget "iSchoolTimerTests" */;
+			buildPhases = (
+				E57030EA3A04DAB72D4FC25F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				79CA4AF770D8AD03FE13C5B2 /* PBXTargetDependency */,
+			);
+			name = iSchoolTimerTests;
+			packageProductDependencies = (
+			);
+			productName = iSchoolTimerTests;
+			productReference = 1280A0D0C356BDA00C7DCBE2 /* iSchoolTimerTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		96AEB71291E1093A6BBA3D8B /* iSchoolTimerLiveActivity */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 764A41F332413E3A7134424A /* Build configuration list for PBXNativeTarget "iSchoolTimerLiveActivity" */;
+			buildPhases = (
+				E4DE541DE56784219ADA3751 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = iSchoolTimerLiveActivity;
+			packageProductDependencies = (
+			);
+			productName = iSchoolTimerLiveActivity;
+			productReference = 4D10AC9C38B976C89D572D31 /* iSchoolTimerLiveActivity.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3E1E252AFFE77994B9D0A089 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = A7511F56E23C2DF708E5D7C6 /* Build configuration list for PBXProject "iSchoolTimer" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 44D89580D15A23A72BD2C902;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D5AFAAA794777E34926DF106 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				426A35C4CAF901D1C5F558B4 /* iSchoolTimer */,
+				96AEB71291E1093A6BBA3D8B /* iSchoolTimerLiveActivity */,
+				716832428BD40CC1936F716D /* iSchoolTimerTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		2D2B78D312E74A74A2FFB352 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F3D596E9096C51009B047884 /* APIClient.swift in Sources */,
+				246063BBF789DAFFCD49A09D /* KeychainStore.swift in Sources */,
+				B143664500ECB9D5B56398C6 /* LoginView.swift in Sources */,
+				00F162731A1A9EB12A8C68D1 /* Models.swift in Sources */,
+				88AB4DFF9EA3895AFDA42B75 /* OfflineStore.swift in Sources */,
+				2E14BAC564E070418FF4BD63 /* RootView.swift in Sources */,
+				3D65900E248A24868B981018 /* SessionStore.swift in Sources */,
+				6B7ADD8AD5BC355B8B64FD66 /* SettingsView.swift in Sources */,
+				B47F1EFA7F4A58FC6C925994 /* StatsView.swift in Sources */,
+				D741E3ED839B36D8E6553FA5 /* StudyActivityAttributes.swift in Sources */,
+				4C81D1BBA99AB02A8259FD56 /* Theme.swift in Sources */,
+				72DA81AC969C4FB7E9895AE7 /* TimerStore.swift in Sources */,
+				F8F4D361E577E8317349D153 /* TimerView.swift in Sources */,
+				220BE3396843B6EB7207143A /* iSchoolTimerApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E4DE541DE56784219ADA3751 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				513D71873168FA2EFDD3D5A2 /* StudyActivityAttributes.swift in Sources */,
+				A41245F2FD1A20F6EFEDC1C2 /* iSchoolTimerLiveActivity.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E57030EA3A04DAB72D4FC25F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				526DA5105C56DB3E387236CC /* OfflineRecordTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		79CA4AF770D8AD03FE13C5B2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 426A35C4CAF901D1C5F558B4 /* iSchoolTimer */;
+			targetProxy = DD10D35EE756C8E6889CB0D1 /* PBXContainerItemProxy */;
+		};
+		E3C9A3CA6EEEFBFE45951623 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 96AEB71291E1093A6BBA3D8B /* iSchoolTimerLiveActivity */;
+			targetProxy = 6BC47EAAD91438E5C767FE29 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		07A029C9819C2FFA46521EAB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		443A7D27D86E3D6BD9A930D9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				INFOPLIST_FILE = iSchoolTimerLiveActivity/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.albie.ischool.timer.liveactivity;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		468EF9AFBBE15963F836FA2A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9PY453V35N;
+				INFOPLIST_FILE = iSchoolTimerLiveActivity/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.albie.ischool.timer.liveactivity;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8AAC65579BE6100A51C6A152 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iSchoolTimer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.albie.ischool.timer;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		AB557DB3FE18F662DBDCB394 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 9PY453V35N;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = iSchoolTimer/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.albie.ischool.timer;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D2E4FB6F538E1812B00CD4A4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.albie.ischool.iSchoolTimerTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iSchoolTimer.app/iSchoolTimer";
+			};
+			name = Debug;
+		};
+		E10AAE83179ABF4F0CEE699D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		EAB6CE3DE81701352E52383F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = cn.albie.ischool.iSchoolTimerTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/iSchoolTimer.app/iSchoolTimer";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		764A41F332413E3A7134424A /* Build configuration list for PBXNativeTarget "iSchoolTimerLiveActivity" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				468EF9AFBBE15963F836FA2A /* Debug */,
+				443A7D27D86E3D6BD9A930D9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A7511F56E23C2DF708E5D7C6 /* Build configuration list for PBXProject "iSchoolTimer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E10AAE83179ABF4F0CEE699D /* Debug */,
+				07A029C9819C2FFA46521EAB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D5C18CA9D8CAA300EB02AAC1 /* Build configuration list for PBXNativeTarget "iSchoolTimerTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D2E4FB6F538E1812B00CD4A4 /* Debug */,
+				EAB6CE3DE81701352E52383F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DDCACC2DDD350200A98E8C92 /* Build configuration list for PBXNativeTarget "iSchoolTimer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AB557DB3FE18F662DBDCB394 /* Debug */,
+				8AAC65579BE6100A51C6A152 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3E1E252AFFE77994B9D0A089 /* Project object */;
+}

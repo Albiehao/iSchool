@@ -31,6 +31,7 @@ from app.services.daily_task_service import (
     resolve_task_schedule,
 )
 from app.services.learning_analytics_service import build_learning_analytics
+from app.api.v1.mobile import _save_focus
 
 
 class DailyTaskServiceTests(unittest.TestCase):
@@ -171,6 +172,43 @@ class DailyTaskServiceTests(unittest.TestCase):
         self.assertEqual(result["summary"]["on_time_rate"], 100.0)
         self.assertEqual(result["summary"]["completed_chapters"], 1)
         self.assertEqual(result["subjects"][0]["minutes"], 50)
+
+    def test_mobile_focus_sync_is_idempotent(self):
+        target = date(2026, 7, 27)
+        record_id = str(uuid.uuid4())
+
+        accepted = _save_focus(
+            self.db,
+            user_id=self.user.id,
+            target_date=target,
+            focus_seconds=125,
+            subject_id=self.subject.id,
+            record_id=record_id,
+        )
+        self.db.commit()
+        duplicate = _save_focus(
+            self.db,
+            user_id=self.user.id,
+            target_date=target,
+            focus_seconds=125,
+            subject_id=self.subject.id,
+            record_id=record_id,
+        )
+        self.db.commit()
+
+        activity = self.db.query(DailyActivity).filter_by(
+            user_id=self.user.id,
+            date=target,
+        ).one()
+        subject_activity = self.db.query(DailySubjectActivity).filter_by(
+            user_id=self.user.id,
+            subject_id=self.subject.id,
+            date=target,
+        ).one()
+        self.assertTrue(accepted)
+        self.assertFalse(duplicate)
+        self.assertEqual(activity.focus_seconds, 125)
+        self.assertEqual(subject_activity.minutes_watched, 2)
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@
 - 课程、章节、课程组与学习进度
 - HLS/本地视频播放、断点续播和学习记录
 - 每日任务、专注计时、作息、教材与复习统计
+- 原生 iOS 科目计时器、学习数据看板与离线自动同步
 - 笔记、单词、长期计划和考前冲刺
 - AList/WebDAV 与本地目录挂载
 - 用户、权限、TOTP、系统日志和插件管理
@@ -124,6 +125,7 @@ frontend/
   src/api/       API 客户端
   src/views/     页面
   src/components/组件
+ios/             SwiftUI iOS 计时器
 docs/assets/     README 图片
 docker-compose.yml
 ```
