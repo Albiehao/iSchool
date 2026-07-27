@@ -144,4 +144,4 @@ docker-compose.yml
 
 ## License
 
-发布前请由项目所有者选择并添加开源许可证。
+本项目采用 [MIT License](LICENSE)。
