@@ -33,7 +33,7 @@
 要求：Docker Engine 24+ 与 Docker Compose v2。
 
 ```bash
-git clone <your-repository-url> ischool
+git clone https://github.com/Albiehao/iSchool.git ischool
 cd ischool
 cp .env.example .env
 ```
